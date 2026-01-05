@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Legal Awards | Recognizing Excellence in Law</title>
+    <meta name="description" content="The premier recognition program honoring exceptional attorneys across America. Discover elite legal professionals or submit your nomination today.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0D1B2A;
+            --navy: #1B263B;
+            --navy-light: #243447;
+            --slate: #415A77;
+            --steel: #778DA9;
+            --silver: #A8B5C4;
+            --pearl: #E0E1DD;
+            --white: #FFFFFF;
+            --gold: #C9A962;
+            --gold-light: #D4BC7E;
+            --gold-dark: #A68B4B;
+            --gold-glow: rgba(201, 169, 98, 0.15);
+            --cream: #FDFBF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--midnight);
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.25rem, 4vw, 3.25rem);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.05rem;
+            color: var(--slate);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(13, 27, 42, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            position: relative;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--gold);
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.05em;
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--pearl);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--midnight);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: var(--pearl);
+            border: 1px solid var(--steel);
+        }
+
+        .btn-outline-light:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--navy);
+            border: 1px solid var(--navy);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-dark {
+            background: var(--midnight);
+            color: var(--white);
+        }
+
+        .btn-dark:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(13, 27, 42, 0.3);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 1.5px;
+            background: var(--pearl);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--navy) 50%, var(--navy-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A962' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8rem 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 1.25rem;
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-badge span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero h1 .gold {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--silver);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.8s;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 1s;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--steel);
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 0;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-card {
+            background: var(--white);
+            padding: 2.5rem 3rem;
+            box-shadow: 0 20px 60px rgba(13, 27, 42, 0.15);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-header h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .search-header p {
+            font-size: 0.9rem;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .search-field label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        .search-field input,
+        .search-field select {
+            padding: 1rem 1.25rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            background: var(--cream);
+            border: 1px solid var(--pearl);
+            color: var(--navy);
+            transition: all 0.3s ease;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .search-field input::placeholder {
+            color: var(--steel);
+        }
+
+        .search-form .btn {
+            height: 100%;
+            min-height: 54px;
+        }
+
+        /* Featured Attorneys */
+        .featured-attorneys {
+            padding: 7rem 0;
+            background: var(--cream);
+        }
+
+        .attorneys-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .attorney-card {
+            background: var(--white);
+            border: 1px solid var(--pearl);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attorney-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .attorney-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(13, 27, 42, 0.12);
+            border-color: transparent;
+        }
+
+        .attorney-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .attorney-image {
+            height: 240px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attorney-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .attorney-card:hover .attorney-image img {
+            transform: scale(1.05);
+        }
+
+        .attorney-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .attorney-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--midnight);
+        }
+
+        .attorney-info {
+            padding: 1.5rem;
+        }
+
+        .attorney-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--midnight);
+            margin-bottom: 0.25rem;
+        }
+
+        .attorney-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .attorney-firm {
+            font-size: 0.85rem;
+            color: var(--slate);
+            margin-bottom: 0.5rem;
+        }
+
+        .attorney-location {
+            font-size: 0.8rem;
+            color: var(--steel);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .attorney-location svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--steel);
+            fill: none;
+        }
+
+        .attorneys-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 7rem 0;
+            background: var(--white);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pearl), var(--gold), var(--pearl), transparent);
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: var(--cream);
+            border: 2px solid var(--pearl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .step-number {
+            border-color: var(--gold);
+            background: var(--gold-glow);
+        }
+
+        .step-number span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .step-card h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--slate);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Award Categories */
+        .award-categories {
+            padding: 7rem 0;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--navy) 100%);
+            position: relative;
+        }
+
+        .award-categories .section-header h2 {
+            color: var(--white);
+        }
+
+        .award-categories .section-header p {
+            color: var(--silver);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover {
+            background: rgba(201, 169, 98, 0.05);
+            border-color: rgba(201, 169, 98, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.5rem;
+            background: var(--gold-glow);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .category-card h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .category-card p {
+            font-size: 0.9rem;
+            color: var(--silver);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-card a {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .category-card a:hover {
+            gap: 0.75rem;
+        }
+
+        .category-card a svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--gold);
+            fill: none;
+        }
+
+        /* Credibility Section */
+        .credibility {
+            padding: 5rem 0;
+            background: var(--cream);
+            border-top: 1px solid var(--pearl);
+            border-bottom: 1px solid var(--pearl);
+        }
+
+        .credibility-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .credibility-item {
+            text-align: center;
+        }
+
+        .credibility-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--midnight);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .credibility-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 7rem 0;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border: 1px solid var(--pearl);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(13, 27, 42, 0.08);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--midnight);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.125rem;
+        }
+
+        .testimonial-info span {
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 7rem 0;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--navy) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: var(--gold-glow);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--gold);
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-content > p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--silver);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--midnight);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.25rem;
+            display: inline-flex;
+        }
+
+        .footer-brand > p {
+            font-size: 0.9rem;
+            color: var(--steel);
+            max-width: 280px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--steel);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        .footer-bottom a {
+            color: var(--steel);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+        }
+
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--steel);
+            transition: fill 0.3s ease;
+        }
+
+        .footer-social a:hover svg {
+            fill: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .attorneys-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-content {
+                padding: 7rem 0 4rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .attorneys-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .credibility-content {
+                gap: 3rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40"><path d="M20 2L2 14v12l18 12 18-12V14L20 2zm0 4l14 9.33v8L20 32.67 6 23.33v-8L20 6z"/><path d="M20 12l-8 5.33v5.34L20 28l8-5.33v-5.34L20 12z"/></svg>
+                </div>
+                <span class="logo-text">Apex <span>Legal</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Find Attorneys</a></li>
+                <li><a href="#">Award Categories</a></li>
+                <li><a href="#">Methodology</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" class="btn btn-outline-light">Log In</a>
+                <a href="#" class="btn btn-gold">Get Recognized</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#C9A962"/></svg>
+                <span>The Premier Attorney Recognition Program</span>
+            </div>
+            <h1>Honoring <span class="gold">Excellence</span> in Legal Practice</h1>
+            <p class="hero-description">Discover America's most distinguished attorneys or join an elite network of legal professionals recognized for exceptional achievement and unwavering commitment to their clients.</p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-gold">Submit Nomination</a>
+                <a href="#" class="btn btn-outline-light">Search Attorneys</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">12,500+</div>
+                    <div class="hero-stat-label">Attorneys Recognized</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50</div>
+                    <div class="hero-stat-label">States Represented</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">47</div>
+                    <div class="hero-stat-label">Practice Areas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card reveal">
+                <div class="search-header">
+                    <h3>Find a Recognized Attorney</h3>
+                    <p>Search our database of award-winning legal professionals</p>
+                </div>
+                <form class="search-form">
+                    <div class="search-field">
+                        <label for="name">Attorney Name</label>
+                        <input type="text" id="name" placeholder="Enter name...">
+                    </div>
+                    <div class="search-field">
+                        <label for="practice">Practice Area</label>
+                        <select id="practice">
+                            <option value="">All Practice Areas</option>
+                            <option value="corporate">Corporate Law</option>
+                            <option value="criminal">Criminal Defense</option>
+                            <option value="family">Family Law</option>
+                            <option value="personal-injury">Personal Injury</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="immigration">Immigration</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="location">Location</label>
+                        <select id="location">
+                            <option value="">All Locations</option>
+                            <option value="ny">New York</option>
+                            <option value="ca">California</option>
+                            <option value="tx">Texas</option>
+                            <option value="fl">Florida</option>
+                            <option value="il">Illinois</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-dark">Search</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Attorneys -->
+    <section class="featured-attorneys">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Recently Recognized</span>
+                <h2>Featured Award Recipients</h2>
+                <p>Meet some of America's most distinguished legal professionals honored for their exceptional achievements.</p>
+            </div>
+            <div class="attorneys-grid">
+                <div class="attorney-card reveal">
+                    <div class="attorney-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=500&fit=crop" alt="Attorney portrait">
+                        <div class="attorney-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <div class="attorney-info">
+                        <h3 class="attorney-name">Jonathan Mitchell</h3>
+                        <div class="attorney-title">Elite Advocate 2024</div>
+                        <div class="attorney-firm">Mitchell & Partners LLP</div>
+                        <div class="attorney-location">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            New York, NY
+                        </div>
+                    </div>
+                </div>
+                <div class="attorney-card reveal">
+                    <div class="attorney-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop" alt="Attorney portrait">
+                        <div class="attorney-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <div class="attorney-info">
+                        <h3 class="attorney-name">Sarah Chen</h3>
+                        <div class="attorney-title">Rising Star 2024</div>
+                        <div class="attorney-firm">Chen Legal Group</div>
+                        <div class="attorney-location">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            San Francisco, CA
+                        </div>
+                    </div>
+                </div>
+                <div class="attorney-card reveal">
+                    <div class="attorney-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop" alt="Attorney portrait">
+                        <div class="attorney-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <div class="attorney-info">
+                        <h3 class="attorney-name">Marcus Williams</h3>
+                        <div class="attorney-title">Distinguished Counsel</div>
+                        <div class="attorney-firm">Williams Law Firm</div>
+                        <div class="attorney-location">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Chicago, IL
+                        </div>
+                    </div>
+                </div>
+                <div class="attorney-card reveal">
+                    <div class="attorney-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=500&fit=crop" alt="Attorney portrait">
+                        <div class="attorney-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <div class="attorney-info">
+                        <h3 class="attorney-name">Elizabeth Foster</h3>
+                        <div class="attorney-title">Premier Advocate 2024</div>
+                        <div class="attorney-firm">Foster & Associates</div>
+                        <div class="attorney-location">
+                            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Miami, FL
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="attorneys-cta reveal">
+                <a href="#" class="btn btn-outline-dark">View All Recipients</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">The Process</span>
+                <h2>How Recognition Works</h2>
+                <p>Our rigorous selection process ensures only the most exceptional attorneys receive our distinguished awards.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-number"><span>1</span></div>
+                    <h3>Nomination</h3>
+                    <p>Attorneys are nominated by peers, clients, or through self-submission with supporting credentials.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number"><span>2</span></div>
+                    <h3>Verification</h3>
+                    <p>Our team verifies credentials, bar standing, and reviews professional history and achievements.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number"><span>3</span></div>
+                    <h3>Evaluation</h3>
+                    <p>Independent review board evaluates candidates based on expertise, reputation, and client outcomes.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number"><span>4</span></div>
+                    <h3>Recognition</h3>
+                    <p>Selected attorneys receive official recognition, digital badge, and listing in our directory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Award Categories -->
+    <section class="award-categories">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Recognition Tiers</span>
+                <h2>Award Categories</h2>
+                <p>Our multi-tiered recognition program honors attorneys at every stage of their distinguished careers.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h3>Rising Star</h3>
+                    <p>Recognizing exceptional attorneys in the first 10 years of practice who demonstrate outstanding promise and achievement.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 15l-2 5 8-8-8-8 2 5H4v6h8z"/></svg>
+                    </div>
+                    <h3>Elite Advocate</h3>
+                    <p>Honoring mid-career attorneys with proven track records of excellence and significant case victories.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    </div>
+                    <h3>Distinguished Counsel</h3>
+                    <p>The highest honor for senior attorneys with decades of exceptional service and industry-shaping contributions.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+                    </div>
+                    <h3>Top Law Firm</h3>
+                    <p>Recognizing entire firms that consistently demonstrate excellence across multiple practice areas.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Client Champion</h3>
+                    <p>Awarded to attorneys with exceptional client satisfaction ratings and testimonials.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="category-card reveal">
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Pro Bono Leader</h3>
+                    <p>Honoring attorneys who dedicate significant time to serving those who cannot afford legal representation.</p>
+                    <a href="#">
+                        Learn More
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credibility Section -->
+    <section class="credibility">
+        <div class="container">
+            <div class="credibility-content reveal">
+                <div class="credibility-item">
+                    <div class="credibility-value">15+</div>
+                    <div class="credibility-label">Years of Excellence</div>
+                </div>
+                <div class="credibility-item">
+                    <div class="credibility-value">12,500</div>
+                    <div class="credibility-label">Attorneys Recognized</div>
+                </div>
+                <div class="credibility-item">
+                    <div class="credibility-value">3,200</div>
+                    <div class="credibility-label">Law Firms</div>
+                </div>
+                <div class="credibility-item">
+                    <div class="credibility-value">47</div>
+                    <div class="credibility-label">Practice Areas</div>
+                </div>
+                <div class="credibility-item">
+                    <div class="credibility-value">50</div>
+                    <div class="credibility-label">States</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Testimonials</span>
+                <h2>What Recipients Say</h2>
+                <p>Hear from attorneys whose careers have been elevated through Apex Legal recognition.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">"Receiving the Elite Advocate award has been transformative for my practice. The credibility it provides has helped me attract higher-quality clients and establish myself as a leader in my field."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="James Morrison">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>James Morrison</h4>
+                            <span>Elite Advocate 2023 • Corporate Law</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">"The rigorous selection process means this recognition actually carries weight. Clients and peers alike recognize the Apex Legal badge as a true mark of distinction in our profession."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" alt="Amanda Peters">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Amanda Peters</h4>
+                            <span>Distinguished Counsel • Family Law</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">"As a young attorney, the Rising Star award validated years of hard work and opened doors I never expected. The networking opportunities alone have been invaluable."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=face" alt="David Kim">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>David Kim</h4>
+                            <span>Rising Star 2024 • Immigration Law</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <div class="cta-icon">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h2>Ready to Join the Elite?</h2>
+                <p>Submit your nomination today and take the first step toward earning the recognition your career deserves.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-gold">Submit Nomination</a>
+                    <a href="#" class="btn btn-outline-light">Learn About Criteria</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 40 40"><path d="M20 2L2 14v12l18 12 18-12V14L20 2zm0 4l14 9.33v8L20 32.67 6 23.33v-8L20 6z"/><path d="M20 12l-8 5.33v5.34L20 28l8-5.33v-5.34L20 12z"/></svg>
+                        </div>
+                        <span class="logo-text">Apex <span>Legal</span></span>
+                    </a>
+                    <p>The premier recognition program honoring exceptional attorneys across America. Elevating legal excellence since 2009.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>For Attorneys</h4>
+                    <ul>
+                        <li><a href="#">Submit Nomination</a></li>
+                        <li><a href="#">Selection Criteria</a></li>
+                        <li><a href="#">Award Categories</a></li>
+                        <li><a href="#">Membership Benefits</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Clients</h4>
+                    <ul>
+                        <li><a href="#">Find an Attorney</a></li>
+                        <li><a href="#">Verify Recognition</a></li>
+                        <li><a href="#">Practice Areas</a></li>
+                        <li><a href="#">How We Select</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Apex Legal Awards. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Stagger grid items
+        document.querySelectorAll('.attorneys-grid .attorney-card, .steps-grid .step-card, .categories-grid .category-card, .testimonials-grid .testimonial-card').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Search form
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Search functionality would connect to attorney database.');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const navHeight = document.querySelector('.nav').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
